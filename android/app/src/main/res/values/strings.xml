@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Sonido de Esperanza</string>
+    <string name="title_activity_main">Sonido de Esperanza</string>
+    <string name="package_name">com.iglesia.sonido</string>
+    <string name="custom_url_scheme">com.iglesia.sonido</string>
+</resources>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#080c12">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta id="meta-app-name" name="apple-mobile-web-app-title" content="Sonido de Esperanza">
+
+  <title id="page-title">Sonido de Esperanza</title>
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Nunito:wght@400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Íconos Tabler -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+  <!-- XLSX para exportar Excel -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ── Barra superior ── -->
+  <header class="topnav">
+    <span class="app-title" id="app-title-label" onclick="App.showNombreEdit()" title="Toca para cambiar el nombre">
+      Sonido de Esperanza
+    </span>
+    <div class="month-nav" id="month-nav-wrap">
+      <button onclick="App.changeMonth(-1)" aria-label="Mes anterior"><i class="ti ti-chevron-left"></i></button>
+      <span class="month-label" id="month-label">—</span>
+      <button onclick="App.changeMonth(1)" aria-label="Mes siguiente"><i class="ti ti-chevron-right"></i></button>
+    </div>
+  </header>
+
+  <!-- ── Contenido principal ── -->
+  <main class="main">
+    <div class="content" id="view">
+      <!-- Renderizado dinámico por app.js -->
+      <div class="spinner-wrap">
+        <div class="spinner"></div>
+        <span>Iniciando base de datos…</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── Navegación inferior ── -->
+  <nav class="bottomnav" aria-label="Navegación principal">
+    <button class="nav-btn active" id="nav-dashboard" onclick="App.go('dashboard')">
+      <i class="ti ti-layout-dashboard"></i><span>Inicio</span>
+    </button>
+    <button class="nav-btn" id="nav-cuotas" onclick="App.go('cuotas')">
+      <i class="ti ti-table"></i><span>Cuotas</span>
+    </button>
+    <button class="nav-btn" id="nav-personas" onclick="App.go('personas')">
+      <i class="ti ti-users"></i><span>Miembros</span>
+    </button>
+    <button class="nav-btn" id="nav-tesoro" onclick="App.go('tesoro')">
+      <i class="ti ti-piggy-bank"></i><span>Tesorería</span>
+    </button>
+    <button class="nav-btn" id="nav-mas" onclick="App.go('mas')">
+      <i class="ti ti-dots"></i><span>Más</span>
+    </button>
+  </nav>
+
+  <!-- ── Overlay / Bottom Sheet ── -->
+  <div class="overlay hidden" id="overlay">
+    <div id="overlay-content"></div>
+  </div>
+
+  <!-- ── Toast ── -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ── Script principal (módulo ES6) ── -->
+  <script type="module">
+    import * as AppModule from './app.js';
+
+    /* Exponer todas las funciones del módulo globalmente
+       para que los onclick="App.xxx()" del HTML dinámico funcionen */
+    window.App = AppModule;
+
+    /* Arrancar la aplicación */
+    AppModule.init();
+  </script>
+
+</body>
+</html>
